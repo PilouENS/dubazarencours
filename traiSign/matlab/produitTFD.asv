@@ -1,0 +1,11 @@
+N = 4;
+porte(1:N) = 1;
+
+X = fft(porte,N);
+
+Xcarre = X.*X;
+frequences = (0:N-1)/N;
+
+figure(1);stem(frequences,abs(Xcarre));stem(frequences,abs(X));
+
+reconstr = ifft(Xcarre,N)
